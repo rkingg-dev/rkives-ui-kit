@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
+import { SiteCommandMenu } from "@/components/site-command-menu";
 
 const links = [
   { href: "/components/components", label: "Components & Blocks" },
@@ -41,6 +42,7 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          <SiteCommandMenu />
           <ThemeToggle variant="plain" />
           <a
             href="https://rkingg.com"

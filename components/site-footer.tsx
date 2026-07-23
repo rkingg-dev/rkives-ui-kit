@@ -17,6 +17,7 @@ export function SiteFooter() {
         </Link>
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <Link href="/components" className="hover:text-foreground">Components</Link>
+          <Link href="/changelog" className="hover:text-foreground">Changelog</Link>
           <Link href="/dashboard" className="hover:text-foreground">Dashboard</Link>
           <a href="mailto:hello@rkingg.com" className="hover:text-foreground">hello@rkingg.com</a>
           <a href="https://rkingg.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">

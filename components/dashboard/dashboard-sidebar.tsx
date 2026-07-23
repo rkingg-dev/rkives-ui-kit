@@ -18,6 +18,10 @@ import {
   Home,
   Calendar,
   Bell,
+  ClipboardList,
+  Package,
+  Users,
+  MessageSquare,
 } from "lucide-react"
 
 const navGroups = [
@@ -33,6 +37,10 @@ const navGroups = [
     label: "Apps",
     items: [
       { href: "/dashboard/ecommerce", label: "E-Commerce", icon: ShoppingCart },
+      { href: "/dashboard/orders", label: "Orders", icon: ClipboardList },
+      { href: "/dashboard/products", label: "Products", icon: Package },
+      { href: "/dashboard/customers", label: "Customers", icon: Users },
+      { href: "/dashboard/chat", label: "AI Chat", icon: MessageSquare },
       { href: "/dashboard/kanban", label: "Kanban", icon: Columns3 },
       { href: "/dashboard/calendar", label: "Calendar", icon: Calendar },
     ],

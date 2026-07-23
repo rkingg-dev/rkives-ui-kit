@@ -20,8 +20,12 @@
   - `/dashboard/inbox` — Message management with search and filtering
   - `/dashboard/analytics` — Analytics dashboard with charts and top pages table
   - `/dashboard/settings` — Multi-tab settings (General, Notifications, Security, Appearance)
-  - `/dashboard/ecommerce` — Products table with DataTable component
-  - `/dashboard/kanban` — Kanban board with drag-and-drop columns
+   - `/dashboard/ecommerce` — Products table with DataTable component
+   - `/dashboard/orders` — Order management with search, status filters, metric cards
+   - `/dashboard/products` — Product inventory table with search and status filters
+   - `/dashboard/customers` — Customer list with avatar, status, order history
+   - `/dashboard/chat` — AI chat assistant demo with suggestion chips and quick actions
+   - `/dashboard/kanban` — Kanban board with drag-and-drop columns
   - `/dashboard/calendar` — Monthly calendar view with event dots
   - `/dashboard/notifications` — Notification center with read/unread, filters, mark all read
   - `/dashboard/profile` — User profile with personal info and account overview
@@ -61,6 +65,10 @@
 - **Newsletter Signup** — `components/blocks/newsletter-signup.tsx` — Email capture card with loading/success states
 - **Error Page** — `components/blocks/error-page.tsx` — 404/403/500 error card with icon, title, description, action buttons
 
+### Data
+- **Data Table Toolbar** — `components/blocks/data-table-toolbar.tsx` — Table toolbar with search input, filter dropdowns, clear button, action slot
+- **Tags Input** — `components/blocks/tags-input.tsx` — Tag chip input with enter/comma to add, backspace to remove
+
 ## Components
 
 ### Interactive
@@ -99,19 +107,31 @@
 
 ### Input
 - **Breadcrumb** — `components/ui/breadcrumb.tsx` — Navigation breadcrumb with links and separator (ChevronRight)
+- **Combobox** — `components/ui/combobox.tsx` — Searchable select with Command + Popover
+- **Date Picker** — `components/ui/date-picker.tsx` — Calendar popover date selector with format display
 - **Input** — `components/ui/input.tsx` — Text input with error state, 2 sizes (sm/default)
 - **Input Group** — `components/ui/input-group.tsx` — Input + button/addon groupings
+- **Input OTP** — `components/ui/input-otp.tsx` — One-time passcode input with keyboard nav and paste
 - **Label** — `components/ui/label.tsx` — Form labels (Radix)
 - **Rating** — `components/ui/rating.tsx` — Star rating with hover preview, readonly mode, click-to-rate
 - **Textarea** — `components/ui/textarea.tsx` — Multi-line text input
 
 ### Layout
+- **Resizable** — `components/ui/resizable.tsx` — Resizable panel layouts (react-resizable-panels)
 - **Sidebar** — `components/ui/sidebar.tsx` — Collapsible sidebar with Header, Nav, Group, Item, Footer
 - **Extended Sidebar** — `components/ui/extended-sidebar.tsx` — Secondary slide-out panel for sub-navigation
 
+### Navigation
+- **Menubar** — `components/ui/menubar.tsx` — Desktop menu bars with items, checkboxes, radio items, submenus (Radix)
+- **Navigation Menu** — `components/ui/navigation-menu.tsx` — Multi-level navigation with dropdown content (Radix)
+- **Pagination** — `components/ui/pagination.tsx` — Page navigation with prev/next, ellipsis, active state
+
 ### Advanced
-- **Calendar** — `components/ui/calendar.tsx` — Date picker calendar (react-day-picker v8)
+- **Calendar** — `components/ui/calendar.tsx` — Date picker calendar with month/year dropdowns (react-day-picker v8)
+- **Chart** — `components/ui/chart.tsx` — Recharts wrappers: AreaChart, BarChart, LineChart, PieChart with tooltips
 - **Command** — `components/ui/command.tsx` — ⌘K command palette (cmdk)
+- **Drawer** — `components/ui/drawer.tsx` — Mobile-friendly bottom drawer with drag handle (vaul)
+- **Form** — `components/ui/form.tsx` — React Hook Form integration with FormField, FormLabel, FormMessage
 - **Stepper** — `components/ui/stepper.tsx` — Step indicator with labels, descriptions, completed/active/pending states
 - **Toast** — `components/ui/toast.tsx` — Notification toasts (sonner)
 
@@ -171,6 +191,19 @@
 - Jul 18, 2026: Created shadcn-style registry API at `/app/r/[component]/route.ts` for `npx shadcn@latest add` commands
 - Jul 18, 2026: Fixed import path on component pages from `@/components/rk-ui/` to `@/components/ui/`
 - Jul 18, 2026: Added CLI install command (`shadcn add`) to homepage, component detail, and block detail pages
+- Jul 18, 2026: Added 8 new blocks — Team Members, Activity Feed, Notification List, Feature Grid, FAQ Section, Contact Form, Analytics Card, Invoice Table
+- Jul 18, 2026: Created `/r/dashboard` registry endpoint — dashboard now installable via `npx shadcn@latest add https://rkives.rkingg.com/r/dashboard` instead of cloning
+- Jul 18, 2026: Updated homepage — dashboard quick start now uses `shadcn add` instead of `git clone + cp -r`
+- Jul 18, 2026: Added ⌘K global command palette — searches all 55+ components and 34 blocks
+- Jul 18, 2026: Added 5 new blocks — Settings Page, API Keys, Onboarding Wizard, Multi-step Form, Billing Page (total 34 blocks)
+- Jul 18, 2026: Created Changelog page at /changelog with release history
+- Jul 18, 2026: Added Framer Motion animations — FadeIn, StaggerContainer, ScrollReveal components; hover/entrance animations on homepage cards, blocks list, and block detail pages
+- Jul 18, 2026: Added Changelog link to site footer
+- Jul 23, 2026: Added 10 new UI components — DatePicker, Combobox, Pagination, NavigationMenu, Menubar, InputOTP, Chart (4 recharts wrappers), Resizable panels, Drawer (vaul), Form (react-hook-form + zod)
+- Jul 23, 2026: Added 2 new blocks — DataTableToolbar (search + filters), TagsInput (multi-value tag entry)
+- Jul 23, 2026: Added 4 new dashboard pages — Orders (with status filters), Products (inventory table), Customers (with avatar list), AI Chat (suggestion chips + quick actions panel)
+- Jul 23, 2026: Installed react-hook-form, @hookform/resolvers, zod, vaul, react-resizable-panels
+- Jul 23, 2026: Added new sidebar nav items — Orders, Products, Customers, AI Chat
 
 ## How to Use Components
 1. **Via CLI (recommended)** — Run `npx shadcn@latest add https://rkives.rkingg.com/r/[component-name]` in your Next.js project
